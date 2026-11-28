@@ -17,7 +17,19 @@ from langchain_core.messages import SystemMessage, HumanMessage, AIMessage
 from langchain_core.runnables.history import RunnableWithMessageHistory
 from langchain_community.chat_message_histories import StreamlitChatMessageHistory
 
+# 尝试从本地 .env 加载（本地运行时生效）
 load_dotenv()
+
+# 兼容云端：如果是云端，从 Streamlit Secrets 取
+try:
+    # 尝试读云端密钥
+    API_KEY = st.secrets["SILICONFLOW_API_KEY"]
+    MYSQL_PWD = st.secrets["MYSQL_PASSWORD"]
+except Exception:
+    # 如果读不到（本地环境），就读 .env
+    API_KEY = os.getenv("SILICONFLOW_API_KEY")
+    MYSQL_PWD = os.getenv("MYSQL_PASSWORD", "123456")
+
 
 # 1. 页面设置与全局 CSS 美化
 # =====================================
@@ -74,11 +86,13 @@ with st.sidebar:
 # =====================================
 # 2. 模型与数据库
 # =====================================
+
+
 llm = init_chat_model(
     "Qwen/Qwen3.5-35B-A3B",
     model_provider="openai",
     base_url="https://api.siliconflow.cn/v1",
-    api_key=os.getenv("SILICONFLOW_API_KEY"),
+    api_key=API_KEY,
     temperature=0,
 )
 
@@ -416,7 +430,7 @@ if user_query:
         st.markdown(user_query)
     st.session_state["chat_history_render"].append({"role": "user", "content": user_query})
 
-   
+
     with st.chat_message("assistant", avatar="🤖"):
         cached_match = find_semantic_cache(user_query)
 
