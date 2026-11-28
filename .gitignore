@@ -1,7 +1,7 @@
 # 虚拟环境
 .venv/
 venv/
-
+.env
 # 原始数据 (太大了，不要传)
 data/raw/
 
