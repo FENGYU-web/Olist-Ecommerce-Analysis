@@ -22,10 +22,12 @@
     👉 **[点击进入：全盘业务数据大屏](https://olist-ecommerce-dashboard666.streamlit.app)**
 
 *   🤖 **AI 数据副驾驶 (AI Agent)**
-    👉 **[点击进入：AI 智能数据助理 (Text-to-SQL)](https://olist-ai-agent.streamlit.app)** *(⚠️ 请替换为你刚刚生成的真实 Agent 链接)*
+    👉 **[点击进入：AI 智能数据助理 (Text-to-SQL)](https://olist-ai-agent.streamlit.app)** 
 
-![Home](Dashboard_Screenshots/Home.png)
-
+<p align="center">
+  <img src="Dashboard_Screenshots/Home.png" alt="Home" width="49%">
+  <img src="Dashboard_Screenshots/Agent.png" alt="AI Agent" width="49%">
+</p>
 ---
 
 ## 🤖 核心亮点：AI 智能数据助理
