@@ -13,3 +13,4 @@ pymysql
 python-dotenv
 openai
 tiktoken
+klearn.metrics.pairwise
