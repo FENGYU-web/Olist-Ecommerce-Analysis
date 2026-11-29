@@ -24,7 +24,8 @@
 *   🤖 **AI 数据副驾驶 (AI Agent)**
     👉 **[点击进入：AI 智能数据助理 (Text-to-SQL)](https://olist-ai-agent.streamlit.app)** 
 
-![Home](Dashboard_Screenshots/Home.png)
+| ![Home](Dashboard_Screenshots/Home.png) | ![AI Agent](Dashboard_Screenshots/Agent.png) |
+|:---:|:---:|
 
 ---
 
