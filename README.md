@@ -24,10 +24,7 @@
 *   🤖 **AI 数据副驾驶 (AI Agent)**
     👉 **[点击进入：AI 智能数据助理 (Text-to-SQL)](https://olist-ai-agent.streamlit.app)** 
 
-<p align="center">
-  <img src="Dashboard_Screenshots/Home.png" alt="Home" width="49%">
-  <img src="Dashboard_Screenshots/Agent.png" alt="AI Agent" width="49%">
-</p>
+![Home](Dashboard_Screenshots/Home.png)
 ---
 
 ## 🤖 核心亮点：AI 智能数据助理
@@ -39,8 +36,9 @@
 4. **多轮会话记忆**：基于StreamlitChatMessageHistory保存对话上下文，支持用户连续追问，Agent理解历史对话信息。
 5. **语义缓存优化**：利用BGE‑M3 Embeddings对用户查询向量化，通过余弦相似度匹配相似问题，命中缓存直接返回回答与图表，大幅降低API Token成本，加快响应速度。
 
-![AI Agent](Dashboard_Screenshots/Agent.png)
-![AI Agent](Dashboard_Screenshots/Agent1.png)
+
+| ![AI Agent](Dashboard_Screenshots/Agent.png) | ![AI Agent](Dashboard_Screenshots/Agent1.png) |
+|:---:|:---:|
 
 ---
 
