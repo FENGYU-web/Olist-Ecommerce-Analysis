@@ -1,52 +1,50 @@
-# 🚀 Olist 巴西电商数据全链路分析与交互式大屏
+# 🚀 Olist 巴西电商数据分析与 AI 智能数据助理
 
 ![MySQL](https://img.shields.io/badge/MySQL-Advanced_SQL-blue)
 ![Python](https://img.shields.io/badge/Python-3.9+-green)
 ![Pandas](https://img.shields.io/badge/Pandas-Data_Processing-yellow)
+![TiDB Cloud](https://img.shields.io/badge/TiDB_Cloud‑MySQL‑blue)
+![LangChain](https://img.shields.io/badge/LangChain‑Agent‑orange)
+![DeepSeek](https://img.shields.io/badge/DeepSeek-V4.1-Flash-blue)
 ![SciPy](https://img.shields.io/badge/SciPy-Statistical_Testing-orange)
 ![Streamlit](https://img.shields.io/badge/Streamlit-Interactive_Dashboard-red)
 ![Plotly](https://img.shields.io/badge/Plotly-Advanced_Charts-purple)
 
 ## 📖 项目简介 (Project Overview)
-本项目基于 Kaggle 上真实的 **Olist 巴西电商数据集**，构建了一套端到端的商业数据科学工作流。涵盖了从 **底层 MySQL 数仓建模、复杂窗口函数聚合、Python 数据清洗与统计检验（SciPy），到最终产出 Plotly 交互式图表与 Streamlit 多页面数据大屏** 的完整闭环。
+本项目基于真实的 **Olist 巴西电商数据集**，构建了一套从底层数仓建模、Python 统计分析，到前端交互式 BI 大屏的端到端数据解决方案。
+
+为了打破传统 BI 大屏“只能看、不能问”的局限，本项目**最新接入了基于大语言模型（DeepSeek-V4.1）与 LangChain 框架的 AI 智能数据副驾驶（Agent）**。用户现在可以通过自然语言直接向数据库提问，Agent 将自主完成“意图理解 -> SQL 编写 -> TiDB Cloud 查库 -> 智能总结”的全链路闭环。
 
 ## 🌐 在线演示 (Live Demo)
-👉 **[点击此处体验完整的交互式数据大屏](https://olist-ecommerce-dashboard666.streamlit.app)**
+本项目分为两个独立的 Web 应用，你可以分别点击体验：
+
+*   📊 **交互式数据大屏 (BI Dashboard)**
+    👉 **[点击进入：全盘业务数据大屏](https://olist-ecommerce-dashboard666.streamlit.app)**
+
+*   🤖 **AI 数据副驾驶 (AI Agent)**
+    👉 **[点击进入：AI 智能数据助理 (Text-to-SQL)](https://olist-ai-agent.streamlit.app)** *(⚠️ 请替换为你刚刚生成的真实 Agent 链接)*
 
 ![Home](Dashboard_Screenshots/Home.png)
 
 ---
 
-## 📂 项目结构 (Repository Structure)
+## 🤖 核心亮点：AI 智能数据助理
 
-```text
-📦 Olist-Ecommerce-Analysis
- ┣ 📂 dashboard             # Streamlit 交互式大屏代码
- ┃ ┣ 📜 app.py              # 主入口与路由
- ┃ ┣ 📜 Home.py             # 封面首页
- ┃ ┗ 📜 [各模块].py         # 五大分析模块页面代码
- ┣ 📂 data
- ┃ ┣ 📂 raw                 # 原始 CSV 数据 (未上传，需自行下载)
- ┃ ┗ 📂 processed           # SQL 导出的分析级 CSV 宽表
- ┣ 📂 notebooks             # Jupyter EDA 探索与分析代码
- ┣ 📂 sql                   # 核心 SQL 脚本
- ┃ ┣ 📜 00_prepare.sql      # 建表与数据导入
- ┃ ┗ 📜 01~05_build.sql     # 各模块指标构建脚本
- ┣ 📂 Dashboard_Screenshots # README 引用的大屏截图
- ┣ 📜 requirements.txt      # 依赖清单
- ┗ 📜 README.md
-```
+在网页的左侧导航栏，你可以找到全新上线的 **“✨ AI 数据助理”**。它具备以下硬核能力：
+1. **Text‑to‑SQL 工具Agent引擎**：结合 LangChain 的 Tools‑Agent 机制与 deepseek‑ai/DeepSeek‑V4.1‑Flash 的代码生成能力，自定义「查表结构、执行SQL、执行绘图代码」三类工具，自动将用户中文提问转换为MySQL查询，支持查询后自动生成Plotly可视化图表。
+2. **业务口径注入 (Prompt Engineering)**：在系统提示词中完整嵌入数据表字典、ODS/ADS分层设计、项目核心业务定义（如延迟率、RFM分群、GMV统计口径），同时写明表关联易错约束，防止大模型生成SQL出现口径偏差与幻觉。
+3. **云端数据直连与SQL安全防护**：Agent不依赖本地数据库，通过SSL加密通道直连部署在 **TiDB Cloud** 的数仓；SQL执行工具增加写语句黑名单，仅开放只读查询，避免误操作破坏数据。
+4. **多轮会话记忆**：基于StreamlitChatMessageHistory保存对话上下文，支持用户连续追问，Agent理解历史对话信息。
+5. **语义缓存优化**：利用BGE‑M3 Embeddings对用户查询向量化，通过余弦相似度匹配相似问题，命中缓存直接返回回答与图表，大幅降低API Token成本，加快响应速度。
 
-## ⚠️ 数据口径与假设 (Data Assumptions)
-为了保证分析的严谨性，本项目在数据清洗和聚合阶段遵循以下业务口径：
-1. **有效订单**：仅统计状态为 `delivered`（已送达），且实际送达时间与预计送达时间均不为空的订单。
-2. **收入口径**：项目中提及的“收入/金额”均指商品交易总额 (GMV)，**不含运费**，且由于原始数据缺失，不代表平台净利润。
-3. **延迟定义**：实际送达时间 `order_delivered_customer_date` > 预计送达时间 `order_estimated_delivery_date`。
-4. **RFM 打分**：基于分位数（NTILE 5）将客户 R、F、M 值转化为 1-5 分，R 值越小得分越高。
+![AI Agent](Dashboard_Screenshots/Agent.png)
+![AI Agent](Dashboard_Screenshots/Agent1.png)
 
 ---
 
-## 📊 核心业务洞察 (Business Insights)
+## 📊 基础底盘：全量业务洞察 (Business Insights)
+
+除了 AI 助手，大屏本身包含了 5 个深度分析的 BI 模块，以下是核心结论：
 
 ### 1. 🌍 全盘履约：物流网络的“地域折叠”
 平台有效送达订单共 96,470 笔。平均配送时长为 **12.50 天**，整体准时交付率 **91.89%**。通过物流履约矩阵发现，东南部（如 SP 州）呈现高订单量、高准时率、短配送时长的“优质区”特征；而东北部（如 AL、MA）则陷入低准时率且长配送时长的“重灾区”。
@@ -124,9 +122,41 @@
 
 ---
 
+## 📂 项目结构 (Repository Structure)
+
+```text
+📦 Olist-Ecommerce-Analysis
+ ┣ 📂 dashboard             # Streamlit 交互式大屏代码
+ ┃ ┣ 📜 app.py              # 主入口与路由
+ ┃ ┣ 📜 Home.py             # 封面首页
+ ┃ ┣ 📜 sql_agent_app.py    # 🔥 AI 智能数据助理 (LangChain Text-to-SQL)
+ ┃ ┗ 📜 [各业务模块].py         # 五大分析模块页面代码
+ ┣ 📂 data
+ ┃ ┣ 📂 raw                 # 原始 CSV 数据 (未上传，需自行下载)
+ ┃ ┗ 📂 processed           # SQL 导出的分析级 CSV 宽表
+ ┣ 📂 notebooks             # Jupyter EDA 探索与分析代码
+ ┣ 📂 sql                   # 核心 SQL 脚本
+ ┃ ┣ 📜 00_prepare.sql      # 建表与数据导入
+ ┃ ┗ 📜 01~05_build.sql     # 各模块指标构建脚本
+ ┣ 📂 Dashboard_Screenshots # README 引用的大屏截图
+ ┣ 📜 .env.example          # 环境变量配置模板 (需自行创建 .env)
+ ┣ 📜 requirements.txt      # 依赖清单
+ ┗ 📜 README.md
+```
+
+## ⚠️ 数据口径与假设 (Data Assumptions)
+为了保证分析的严谨性，本项目在数据清洗和聚合阶段遵循以下业务口径：
+1. **有效订单**：仅统计状态为 `delivered`（已送达），且实际送达时间与预计送达时间均不为空的订单。
+2. **收入口径**：项目中提及的“收入/金额”均指商品交易总额 (GMV)，**不含运费**，且由于原始数据缺失，不代表平台净利润。
+3. **延迟定义**：实际送达时间 `order_delivered_customer_date` > 预计送达时间 `order_estimated_delivery_date`。
+4. **RFM 打分**：基于分位数（NTILE 5）将客户 R、F、M 值转化为 1-5 分，R 值越小得分越高。
+
+---
+
 ## 🚀 如何本地运行复现 (How to Run)
 
 ### 1. 环境准备
+克隆代码并安装所需的 Python 依赖：
 ```bash
 git clone https://github.com/你的用户名/Olist-Ecommerce-Analysis.git
 cd Olist-Ecommerce-Analysis
@@ -134,18 +164,35 @@ pip install -r requirements.txt
 ```
 
 ### 2. 数据准备与入库
-1. 从 [Kaggle Olist 数据集](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) 下载原始 9 个 CSV 文件。
-2. 将原始 CSV 放入 `data/raw/` 目录。
-3. 在本地 MySQL 中运行 `sql/00_prepare.sql` 建库建表。
-4. 运行 `notebooks/explore_data.py`（或相关入库脚本），将原始数据导入 MySQL。
+*   **运行大屏图表**：项目已将清洗好的分析级宽表保存在 `data/processed/` 目录中，直接运行即可。
+*   **运行 AI Agent**：由于 Agent 需要连接真实数据库，你需要在本地建立 MySQL 数据库，运行 `sql/` 目录下的脚本建表，并将数据导入。*（如果在云端运行，请参考下文第 4 步将数据导入 TiDB Cloud）*。
 
-### 3. 生成数据宽表
-依次运行 `sql/queries/` 目录下的 `01_build.sql` 到 `05_build.sql`，在 MySQL 中生成分析宽表。
-运行 `python_file/export_tables.py`，将宽表导出至 `data/processed/` 目录。
+### 3. 配置环境变量 (Environment Variables)
+为了确保 API Key 与数据库密码的安全（防止泄露到 GitHub），本项目通过 `.env` 文件或云端 Secrets 管理私密配置。
 
-### 4. 启动交互式大屏
+在项目根目录下新建一个名为 **`.env`** 的文件，填入以下内容：
+```env
+# 大模型 API 密钥 (本项目使用 SiliconFlow 提供的 DeepSeek-V3)
+SILICONFLOW_API_KEY=sk-你的真实API_KEY
+
+# 云端数据库连接信息 (TiDB Cloud)
+TIDB_HOST=gateway01.ap-southeast-1.prod.alicloud.tidbcloud.com
+TIDB_PORT=4000
+TIDB_USER=你的TiDB用户名
+TIDB_PASSWORD=你的TiDB密码
+TIDB_DB_NAME=ecommerce
+```
+
+### 4. 部署到云端 (可选，针对 AI Agent)
+如果你希望将本项目部署到 Streamlit Cloud，请去云端后台的 **Settings -> Secrets** 中，填入上述 `.env` 相同的 6 个变量。
+同时，你需要去 **TiDB Cloud** 控制台创建免费的 Serverless 集群，并将本地 `mysqldump` 导出的 `.sql` 文件导入到云端，AI Agent 才能通过公网成功查询数据。
+
+### 5. 启动应用
+一切就绪后，在终端输入以下命令启动主控台：
 ```bash
 streamlit run dashboard/app.py
+```
+此时浏览器会自动弹出一个网页，你可以通过左侧边栏在不同业务模块和 AI 智能助理之间无缝切换。
 ```
 
 ## ⚠️ 局限与展望 (Limitations & Future Work)

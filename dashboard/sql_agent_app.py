@@ -20,15 +20,24 @@ from langchain_community.chat_message_histories import StreamlitChatMessageHisto
 # 尝试从本地 .env 加载（本地运行时生效）
 load_dotenv()
 
-# 兼容云端：如果是云端，从 Streamlit Secrets 取
-try:
-    # 尝试读云端密钥
-    API_KEY = st.secrets["SILICONFLOW_API_KEY"]
-    MYSQL_PWD = st.secrets["MYSQL_PASSWORD"]
-except Exception:
-    # 如果读不到（本地环境），就读 .env
-    API_KEY = os.getenv("SILICONFLOW_API_KEY")
-    MYSQL_PWD = os.getenv("MYSQL_PASSWORD", "123456")
+def get_config(key):
+    try:
+        # 尝试读取 Streamlit 云端 Secrets
+        return st.secrets[key]
+    except Exception:
+        # 如果云端读不到（比如在本地），就读 .env
+        return os.getenv(key)
+
+
+API_KEY = get_config("SILICONFLOW_API_KEY")
+
+
+TIDB_HOST = get_config("TIDB_HOST")
+TIDB_PORT = get_config("TIDB_PORT")
+TIDB_USER = get_config("TIDB_USER")
+TIDB_PASSWORD = get_config("TIDB_PASSWORD")
+TIDB_DB_NAME = get_config("TIDB_DB_NAME")
+
 
 
 # 1. 页面设置与全局 CSS 美化
@@ -89,7 +98,7 @@ with st.sidebar:
 
 
 llm = init_chat_model(
-    "Qwen/Qwen3.5-35B-A3B",
+    "deepseek-ai/DeepSeek-V4.1-Flash",
     model_provider="openai",
     base_url="https://api.siliconflow.cn/v1",
     api_key=API_KEY,
@@ -103,9 +112,34 @@ embeddings = OpenAIEmbeddings(
     openai_api_base="https://api.siliconflow.cn/v1",
 )
 
-mysql_pwd = os.getenv("MYSQL_PASSWORD", "123456")
-db_uri = f"mysql+pymysql://root:{mysql_pwd}@localhost:3306/ecommerce"
-db = SQLDatabase.from_uri(db_uri)
+# mysql_pwd = os.getenv("MYSQL_PASSWORD", "123456")
+# db_uri = f"mysql+pymysql://root:{mysql_pwd}@localhost:3306/ecommerce"
+# db = SQLDatabase.from_uri(db_uri)
+
+
+db_uri = (
+    f"mysql+pymysql://{TIDB_USER}:{TIDB_PASSWORD}@{TIDB_HOST}:{TIDB_PORT}/{TIDB_DB_NAME}"
+    "?ssl_verify_cert=true&ssl_verify_identity=true"
+)
+
+try:
+    db = SQLDatabase.from_uri(
+        db_uri,
+        include_tables=[
+            "state_delivery_performance", "sellers", "seller_revenue_ranking", "seller_performance",
+            "score_vs_response_time", "score_vs_delay", "rfm_scored", "response_time_hours", "response_time_days",
+            "products", "overall_delivery_kpi", "orders", "order_reviews", "order_payments", "order_items",
+            "delivery_vs_score", "delay_gradient", "customers", "customer_rfm", "category_translation",
+            "category_sales_contribution", "category_order_penetration", "category_internal_concentration"
+        ],
+        engine_args={"pool_recycle": 300}
+    )
+except Exception as e:
+    st.error(f"数据库连接失败，请检查 TiDB 配置信息：{e}")
+    st.stop()
+
+
+
 
 GLOBAL_FIG_CACHE = {"fig": None}
 

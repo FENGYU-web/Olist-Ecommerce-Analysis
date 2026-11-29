@@ -12,6 +12,24 @@ Olist 是巴西最大的电子商务平台之一。本看板基于其公开的�
 本项目旨在通过多维度的数据分析，**评估平台整体运营健康状况**，并为物流优化、客户关系管理和商品战略提供数据驱动的决策支持。
 """)
 
+st.divider()
+
+st.success("🚀 **全新功能上线：你现在可以直接用自然语言向数据库提问啦！**")
+st.markdown("""
+不想看枯燥的图表？想查什么数据直接问 AI！
+例如：_“哪个州的准时率最高？”_、_“帮我看一下 Top 5 卖家的营收。”_
+""")
+
+# 注意：这里用 link_button，并且填入你真实独立的 Agent 网址！
+st.link_button(
+    label="✨ 点击进入 AI 数据助理 (Text-to-SQL)",
+    url="https://olist-ai-agent.streamlit.app",  # 👈 把这里换成你刚刚生成的独立 Agent 链接
+    icon="🤖",
+    use_container_width=True,
+    type="primary"
+)
+st.divider()
+
 st.markdown("""
 ### 🧭 模块导航 (Module Navigation)
 请点击左侧侧边栏进行探索，本看板包含以下五个核心分析模块：
